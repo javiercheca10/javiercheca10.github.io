@@ -3,7 +3,7 @@ import profile from '../data/profile.json';
 import projects from '../data/projects.json';
 import courses from '../data/courses.json';
 
-const featuredProject = projects.find(p => p.id === 'reparto-radiologia') || projects[0];
+const featuredProject = projects.find(p => p.id === 'reparto-personal') || projects[0];
 const totalSubjects = courses.reduce((acc, c) => acc + c.groups.reduce((gAcc, g) => gAcc + g.subjects.length, 0), 0);
 ---
 
