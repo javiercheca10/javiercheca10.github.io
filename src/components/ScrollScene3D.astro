@@ -116,65 +116,56 @@
       subtitle: 'Soluciones y Sistemas'
     },
     {
-      name: 'project-homelab-tv-launcher',
+      name: 'project-reparto-personal',
       z: -330,
       focusX: -2.6,
       focusY: 2.2,
       code: 'PROYECTO [01]',
-      title: 'HOMELAB TV LAUNCHER',
-      subtitle: 'Android TV & Jetpack Compose'
-    },
-    {
-      name: 'project-torrent-stream-web',
-      z: -400,
-      focusX: -2.6,
-      focusY: 2.2,
-      code: 'PROYECTO [02]',
-      title: 'TORRENT STREAM WEB',
-      subtitle: 'Servidor Casero VOD & Docker'
-    },
-    {
-      name: 'project-reparto-personal',
-      z: -470,
-      focusX: -2.6,
-      focusY: 2.2,
-      code: 'PROYECTO [03]',
       title: 'REPARTO PERSONAL (CP-SAT)',
       subtitle: 'Optimización Matemática de Turnos'
     },
     {
-      name: 'project-agente-deliberativo-ia',
-      z: -540,
+      name: 'project-homelab-tv-launcher',
+      z: -400,
       focusX: -2.6,
       focusY: 2.2,
-      code: 'PROYECTO [04]',
+      code: 'PROYECTO [02]',
+      title: 'HOMELAB TV LAUNCHER',
+      subtitle: 'Android TV & Jetpack Compose'
+    },
+    {
+      name: 'project-agente-deliberativo-ia',
+      z: -470,
+      focusX: -2.6,
+      focusY: 2.2,
+      code: 'PROYECTO [03]',
       title: 'AGENTE AUTÓNOMO DELIBERATIVO',
       subtitle: 'Simulador de Navegación A* en C++'
     },
     {
       name: 'project-irrgarten-pdoo',
-      z: -610,
+      z: -540,
       focusX: -2.6,
       focusY: 2.2,
-      code: 'PROYECTO [05]',
+      code: 'PROYECTO [04]',
       title: 'IRRGARTEN (PDOO)',
       subtitle: 'Laberinto & OOP en Java/Ruby'
     },
     {
       name: 'project-imaging-mp-ugr',
-      z: -680,
+      z: -610,
       focusX: -2.6,
       focusY: 2.2,
-      code: 'PROYECTO [06]',
+      code: 'PROYECTO [05]',
       title: 'IMAGING (MP)',
       subtitle: 'Tratamiento Digital PGM en C++'
     },
     {
       name: 'project-internet-technologies-mytelecom',
-      z: -750,
+      z: -680,
       focusX: -2.6,
       focusY: 2.2,
-      code: 'PROYECTO [07]',
+      code: 'PROYECTO [06]',
       title: 'MYTELECOM',
       subtitle: 'Telecomunicaciones y Arquitectura Web'
     },
@@ -433,47 +424,8 @@
             size: 2.0, tone: 2, part: 1
           });
         }
-      } else if (stop.name === 'project-torrent-stream-web') {
-        // PROYECTO 1: Torrent Stream Web · Servidor VOD Docker + Buffer + 2 Anillos Orbitando
-        const s = 0.72;
-        const sh = 1.05;
-        const vServer: [number, number, number][] = [
-          [-s, -sh, -s], [s, -sh, -s], [s, sh, -s], [-s, sh, -s],
-          [-s, -sh, s], [s, -sh, s], [s, sh, s], [-s, sh, s]
-        ];
-        const sEdges = [
-          [0, 1], [1, 2], [2, 3], [3, 0],
-          [4, 5], [5, 6], [6, 7], [7, 4],
-          [0, 4], [1, 5], [2, 6], [3, 7]
-        ];
-        sEdges.forEach(([i, j]) => {
-          sampleEdgePoints(points, edges, vServer[i], vServer[j], 12, 0, 2, rng);
-        });
-        for (let by = -0.55; by <= 0.6; by += 0.38) {
-          sampleEdgePoints(points, edges, [-s, by, s], [s, by, s], 10, 0, 1, rng);
-        }
-        for (let ring = 0; ring < 2; ring++) {
-          const rRad = ring === 0 ? 1.75 : 2.25;
-          const rTilt = ring === 0 ? 0.55 : -0.65;
-          const pCount = 72;
-          for (let p = 0; p < pCount; p++) {
-            const a = (p / pCount) * Math.PI * 2;
-            const px = Math.cos(a) * rRad;
-            const py = Math.sin(a) * Math.sin(rTilt) * rRad;
-            const pz = Math.sin(a) * Math.cos(rTilt) * rRad;
-            const isPacket = p % 9 === 0;
-            points.push({
-              bx: px, by: py, bz: pz,
-              sx: px * 2.4, sy: py * 2.4, sz: pz * 2.4,
-              vx: 0, vy: 0, vz: 0, ox: 0, oy: 0, oz: 0,
-              size: isPacket ? 2.6 : 1.2,
-              tone: isPacket ? 2 : 1,
-              part: 1
-            });
-          }
-        }
       } else if (stop.name === 'project-reparto-personal') {
-        // PROYECTO 2: RepartoPersonal (OR-Tools CP-SAT) · Red de Restricciones & Asignación
+        // PROYECTO 1: RepartoPersonal (OR-Tools CP-SAT) · Red de Restricciones & Asignación
         const topN: [number, number, number][] = [
           [-1.2, 0.95, -0.6], [0, 1.4, 0.8], [1.2, 0.95, -0.6]
         ];

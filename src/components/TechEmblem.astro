@@ -1,7 +1,6 @@
 ---
 interface Props {
   kind:
-    | 'torrent-stream-web'
     | 'reparto-personal'
     | 'agente-deliberativo-ia'
     | 'irrgarten-pdoo'
@@ -43,38 +42,6 @@ const orbitDelays = [0, -2.5, -5, -7.5];
       <rect x="59" y="32" width="12" height="8" rx="0.8" fill="rgba(24,24,27,0.2)" />
       <path class="em-line" d="M50 48 L46 56 H66 L62 48" />
       <path class="em-base" d="M18 56 H94" />
-    </svg>
-  )}
-
-  {kind === 'torrent-stream-web' && (
-    <svg class="em-art w-full h-full" viewBox="20 0 72 63" focusable="false">
-      <defs>
-        <radialGradient id={`${uid}_dome`} cx="56" cy="60" r="32" gradientUnits="userSpaceOnUse">
-          <stop offset="0" stop-color="#18181b" stop-opacity="0.16" />
-          <stop offset="0.6" stop-color="#18181b" stop-opacity="0.05" />
-          <stop offset="1" stop-color="#18181b" stop-opacity="0" />
-        </radialGradient>
-      </defs>
-      <path d="M24 58 Q56 32 88 58Z" fill={`url(#${uid}_dome)`} />
-      <path class="em-line" d="M24 58 Q56 32 88 58" />
-      <path class="em-dim em-dash" id={`${uid}_orbit`} d="M18 50 Q56 10 94 50" />
-      <path class="em-line em-thin" d="M56 16 V46" />
-      <rect x="44" y="6" width="24" height="10" rx="2" class="em-void" stroke="#18181b" stroke-width="1.2" />
-      <circle cx="48.5" cy="11" r="1.2" fill="#18181b">
-        <animate attributeName="opacity" values="1;0.25;1" dur="2.2s" repeatCount="indefinite" />
-      </circle>
-      <path class="em-dim" d="M52 11 H64" />
-      {orbitDelays.map((begin) => (
-        <g>
-          <circle r="2.2" class="em-void" stroke="#18181b" stroke-width="0.9" />
-          <circle r="0.8" fill="#18181b" />
-          <animateMotion dur="10s" begin={`${begin}s`} repeatCount="indefinite">
-            <mpath href={`#${uid}_orbit`} />
-          </animateMotion>
-          <animate attributeName="opacity" values="0;1;1;0" keyTimes="0;.12;.88;1" dur="10s" begin={`${begin}s`} repeatCount="indefinite" />
-        </g>
-      ))}
-      <path class="em-base" d="M20 58 H92" />
     </svg>
   )}
 

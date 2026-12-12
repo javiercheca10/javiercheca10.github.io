@@ -1,5 +1,19 @@
 [
   {
+    "id": "reparto-personal",
+    "category": "personal",
+    "categoryLabel": "Proyecto Personal",
+    "title": "RepartoPersonal (CP-SAT)",
+    "subtitle": "Planificación, optimización matemática y gestión mensual de turnos y puestos con CP-SAT",
+    "description": "Actualmente en uso real en el Hospital Universitario Clínico San Cecilio de Granada. Aplicación de escritorio en Python para planificar cuadrantes mensuales en entornos con turnos rotativos (ciclos de 24 semanas) y restricciones operativas complejas. Emplea Google OR-Tools CP-SAT en cascada lexicográfica (viabilidad y mínimos diarios, prioridad de puestos y turnos flexibles de refuerzo, límite semanal suave, equidad de esfuerzo minimax, ergonomía ≤2 días consecutivos con continuidad entre meses y afinidades individuales) junto a un verificador independiente de reglas y vacantes. Incluye interfaz PySide6 en 4 pestañas (planificación con novedades y festivos locales, competencias/vetos, editor de secuencias y vista previa interactiva), lectura/escritura Excel nativa por XML con bloqueo cooperativo en carpetas compartidas, empaquetado portable (.exe) y exportación automática a Excel (.xlsx), PDF autónomo (ReportLab) y HTML.",
+    "tags": ["Python", "OR-Tools CP-SAT", "PySide6 / Qt", "ReportLab", "PyInstaller", "Investigación Operativa"],
+    "badge": "En producción",
+    "icon": "activity",
+    "featured": true,
+    "github": "https://github.com/javiercheca10/RepartoPersonal",
+    "demo": null
+  },
+  {
     "id": "homelab-tv-launcher",
     "category": "personal",
     "categoryLabel": "Android TV",
@@ -11,34 +25,6 @@
     "icon": "tv",
     "featured": true,
     "github": "https://github.com/javiercheca10/homelab-tv-launcher",
-    "demo": null
-  },
-  {
-    "id": "torrent-stream-web",
-    "category": "personal",
-    "categoryLabel": "Servidor Casero",
-    "title": "Torrent Stream Web",
-    "subtitle": "Sistema privado de streaming de vídeo bajo demanda (VOD) en red local con Telegram Bot y Docker",
-    "description": "Servidor multimedia self-hosted para reproducir vídeo bajo demanda desde archivos .torrent directamente en Smart TV, Kodi o VLC sin esperar a la descarga. Integra un bot de Telegram interactivo para la gestión remota, buffer inteligente en dos fases con prefetching, backend en FastAPI con soporte de HTTP Range Requests, panel web de monitorización en tiempo real y despliegue contenerizado securizado con Docker Compose (ejecución sin privilegios root y TTLs automáticos de limpieza).",
-    "tags": ["Python", "FastAPI", "Docker / Compose", "Telegram Bot API", "TorrServer", "HTTP Range Streaming", "Self-Hosted / Home Server"],
-    "badge": "Completado",
-    "icon": "server",
-    "featured": true,
-    "github": "https://github.com/javiercheca10/Torrent_stream_web",
-    "demo": null
-  },
-  {
-    "id": "reparto-personal",
-    "category": "personal",
-    "categoryLabel": "Proyecto Personal",
-    "title": "RepartoPersonal (CP-SAT)",
-    "subtitle": "Planificación, optimización matemática y gestión mensual de turnos y puestos con CP-SAT",
-    "description": "Aplicación de escritorio en Python para planificar cuadrantes mensuales en entornos con turnos rotativos (ciclos de 24 semanas) y restricciones operativas complejas. Emplea Google OR-Tools CP-SAT en cascada lexicográfica (viabilidad y mínimos diarios, prioridad de puestos y turnos flexibles de refuerzo, límite semanal suave, equidad de esfuerzo minimax, ergonomía ≤2 días consecutivos con continuidad entre meses y afinidades individuales) junto a un verificador independiente de reglas y vacantes. Incluye interfaz PySide6 en 4 pestañas (planificación con novedades y festivos locales, competencias/vetos, editor de secuencias y vista previa interactiva), lectura/escritura Excel nativa por XML con bloqueo cooperativo en carpetas compartidas, empaquetado portable (.exe) y exportación automática a Excel (.xlsx), PDF autónomo (ReportLab) y HTML.",
-    "tags": ["Python", "OR-Tools CP-SAT", "PySide6 / Qt", "ReportLab", "PyInstaller", "Investigación Operativa"],
-    "badge": "Completado",
-    "icon": "activity",
-    "featured": true,
-    "github": "https://github.com/javiercheca10/RepartoPersonal",
     "demo": null
   },
   {
