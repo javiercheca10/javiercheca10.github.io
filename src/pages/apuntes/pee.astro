@@ -230,10 +230,9 @@ const renderedDocs = docs.map(doc => {
   </main>
 
   <Footer />
-</Layout>
 
-<script is:inline>
-  document.addEventListener('DOMContentLoaded', () => {
+  <script is:inline>
+  (() => {
     const tabs = document.querySelectorAll('.doc-tab');
     const contents = document.querySelectorAll('.doc-content');
 
@@ -260,5 +259,7 @@ const renderedDocs = docs.map(doc => {
         });
       });
     });
-  });
-</script>
+  })();
+  </script>
+</Layout>
+

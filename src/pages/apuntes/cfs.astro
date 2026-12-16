@@ -211,12 +211,12 @@ const renderedDocs = docs.map(doc => {
   </main>
 
   <Footer />
-</Layout>
 
-<script is:inline>
-  document.addEventListener('DOMContentLoaded', () => {
+  <script is:inline>
+  (() => {
     // 1. Renderizado de fórmulas KaTeX
-    if (window.renderMathInElement) {
+    function renderKaTeX(attempts = 0) {
+      if (window.renderMathInElement) {
       document.querySelectorAll('.markdown-math').forEach((el) => {
         window.renderMathInElement(el, {
           delimiters: [
@@ -228,7 +228,11 @@ const renderedDocs = docs.map(doc => {
           throwOnError: false
         });
       });
+      } else if (attempts < 100) {
+        setTimeout(() => renderKaTeX(attempts + 1), 50);
+      }
     }
+    renderKaTeX();
 
     // 2. Sistema de pestañas para cambiar de documento
     const tabs = document.querySelectorAll('.doc-tab');
@@ -258,8 +262,10 @@ const renderedDocs = docs.map(doc => {
         });
       });
     });
-  });
-</script>
+  })();
+  </script>
+</Layout>
+
 
 <style is:global>
   /* Tipografía y maquetación editorial para apuntes contables */

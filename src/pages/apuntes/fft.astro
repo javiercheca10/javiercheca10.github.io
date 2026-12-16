@@ -216,10 +216,10 @@ const renderedDocs = docs.map(doc => {
   </main>
 
   <Footer />
-</Layout>
 
-<script is:inline>
-  function renderKaTeX() {
+  <script is:inline>
+  (() => {
+  function renderKaTeX(attempts = 0) {
     if (typeof renderMathInElement === 'function') {
       const articles = document.querySelectorAll('.math-article');
       articles.forEach(article => {
@@ -231,6 +231,8 @@ const renderedDocs = docs.map(doc => {
           throwOnError: false
         });
       });
+    } else if (attempts < 100) {
+      setTimeout(() => renderKaTeX(attempts + 1), 50);
     }
   }
 
@@ -262,10 +264,11 @@ const renderedDocs = docs.map(doc => {
       renderKaTeX();
     });
   });
+  renderKaTeX();
+})();
+  </script>
+</Layout>
 
-  document.addEventListener('DOMContentLoaded', renderKaTeX);
-  window.addEventListener('load', renderKaTeX);
-</script>
 
 <style is:global>
   .prose-custom h1 {

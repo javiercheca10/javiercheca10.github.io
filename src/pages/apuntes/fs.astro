@@ -173,9 +173,9 @@ const renderedDocs = docs.map(doc => {
   </main>
 
   <Footer />
-</Layout>
 
-<script is:inline>
+  <script is:inline>
+  (() => {
   const tabs = document.querySelectorAll('.tab-btn');
   const containers = document.querySelectorAll('.doc-container');
 
@@ -202,7 +202,10 @@ const renderedDocs = docs.map(doc => {
       }
     });
   });
-</script>
+})();
+  </script>
+</Layout>
+
 
 <style is:global>
   .prose-custom h1 {

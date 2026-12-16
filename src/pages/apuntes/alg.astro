@@ -92,9 +92,9 @@ const htmlContent = marked.parse(markdownContent);
   </main>
 
   <Footer />
-</Layout>
 
-<script is:inline>
+  <script is:inline>
+  (() => {
   // Renderizar matemáticas con KaTeX en cuanto el script cargue
   function renderMath() {
     if (window.renderMathInElement) {
@@ -111,10 +111,11 @@ const htmlContent = marked.parse(markdownContent);
       setTimeout(renderMath, 50);
     }
   }
+  renderMath();
+})();
+  </script>
+</Layout>
 
-  document.addEventListener('DOMContentLoaded', renderMath);
-  window.addEventListener('load', renderMath);
-</script>
 
 <style is:global>
   /* Estilos tipográficos industriales para el contenido Markdown de los apuntes */

@@ -205,10 +205,9 @@ const renderedDocs = docs.map(doc => {
   </main>
 
   <Footer />
-</Layout>
 
-<script is:inline>
-  document.addEventListener('DOMContentLoaded', () => {
+  <script is:inline>
+  (() => {
     const tabs = document.querySelectorAll('.doc-tab');
     const contents = document.querySelectorAll('.doc-content');
 
@@ -246,7 +245,8 @@ const renderedDocs = docs.map(doc => {
       });
     });
 
-    if (window.renderMathInElement) {
+    function renderKaTeX(attempts = 0) {
+      if (window.renderMathInElement) {
       window.renderMathInElement(document.body, {
         delimiters: [
           { left: '$$', right: '$$', display: true },
@@ -254,6 +254,12 @@ const renderedDocs = docs.map(doc => {
         ],
         throwOnError: false
       });
+      } else if (attempts < 100) {
+        setTimeout(() => renderKaTeX(attempts + 1), 50);
+      }
     }
-  });
-</script>
+    renderKaTeX();
+})();
+  </script>
+</Layout>
+
